@@ -1,4 +1,6 @@
 import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 import { Person } from './person';
 
 @Injectable({
@@ -6,36 +8,23 @@ import { Person } from './person';
 })
 export class PersonService {
 
-  private storageKey = 'persons';
+  private apiUrl = 'http://localhost:53949/api/people';
 
-  // Pobiera całą listę osób
-  getAll(): Person[] {
-    const data = localStorage.getItem(this.storageKey);
-    return data ? JSON.parse(data) : [];
+  constructor(private http: HttpClient) {}
+
+  getAll(): Observable<Person[]> {
+    return this.http.get<Person[]>(this.apiUrl);
   }
 
-  // Zapisuje całą tablicę
-  private saveAll(persons: Person[]): void {
-    localStorage.setItem(this.storageKey, JSON.stringify(persons));
+  getOne(id: number): Observable<Person> {
+    return this.http.get<Person>(`${this.apiUrl}/${id}`);
   }
 
-  // Pobiera osobę po indeksie
-  getOne(index: number): Person | null {
-    const persons = this.getAll();
-    return persons[index] ?? null;
+  add(person: Person): Observable<Person> {
+    return this.http.post<Person>(this.apiUrl, person);
   }
 
-  // Dodaje nową osobę
-  add(person: Person): void {
-    const persons = this.getAll();
-    persons.push(person);
-    this.saveAll(persons);
-  }
-
-  // Usuwa osobę po indeksie
-  delete(index: number): void {
-    const persons = this.getAll();
-    persons.splice(index, 1);
-    this.saveAll(persons);
+  delete(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 }

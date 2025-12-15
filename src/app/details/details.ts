@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { NgIf } from '@angular/common';
 import { PersonService } from '../person.service';
 import { Person } from '../person';
-import { NgIf } from '@angular/common';
 
 @Component({
   selector: 'app-details',
@@ -23,7 +23,9 @@ export class Details implements OnInit {
   ngOnInit(): void {
     this.route.paramMap.subscribe(params => {
       const id = Number(params.get('id'));
-      this.person = this.personService.getOne(id);
+      this.personService.getOne(id).subscribe(p => {
+        this.person = p;
+      });
     });
   }
 }

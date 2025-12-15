@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { NgIf } from '@angular/common';
 import { PersonService } from '../person.service';
 import { Person } from '../person';
-import { NgIf } from '@angular/common';
 
 @Component({
   selector: 'app-list',
@@ -18,11 +18,18 @@ export class List implements OnInit {
   constructor(private personService: PersonService) {}
 
   ngOnInit(): void {
-    this.persons = this.personService.getAll();
+    this.load();
+  }
+
+  load() {
+    this.personService.getAll().subscribe(data => {
+      this.persons = data;
+    });
   }
 
   delete(index: number) {
-    this.personService.delete(index);
-    this.persons = this.personService.getAll();
+    this.personService.delete(index).subscribe(() => {
+      this.load();
+    });
   }
 }

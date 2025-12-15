@@ -1,9 +1,4 @@
 <h2>Lista osób</h2>
-
-<a routerLink="/add">➕ Dodaj nową osobę</a>
-
-<hr>
-
 <div *ngIf="persons.length === 0">
   Brak danych w systemie.
 </div>
@@ -14,10 +9,8 @@
       <b>{{ p.firstName }} {{ p.familyName }}</b> ({{ p.age }} lat)
       — {{ p.address.city }}
 
-      <!-- Link do szczegółów -->
       <a routerLink="/details/{{ $index }}">Szczegóły</a>
 
-      <!-- Link do usuwania -->
       |
       <a href="#" (click)="delete($index)">Usuń</a>
     </li>
